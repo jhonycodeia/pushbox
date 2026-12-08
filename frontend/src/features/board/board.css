@@ -1,0 +1,73 @@
+.board-card {
+  min-width: 0; overflow: hidden; border: 1px solid var(--line); padding: 8px 8px 0;
+  border-radius: 23px; background: var(--surface); box-shadow: var(--soft-shadow);
+}
+.stage {
+  position: relative; isolation: isolate; display: grid; grid-template: 1fr / 1fr; overflow: hidden;
+  height: clamp(320px, 34.4vw, 458px); border: 1px solid #183d2f; border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 51% 46%, #426d4f 0%, transparent 67%),
+    linear-gradient(150deg, #204b39, #122f25);
+}
+.stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(#d2f3bd28 1px, transparent 1px), linear-gradient(90deg, #d2f3bd28 1px, transparent 1px);
+  background-size: 34px 34px; background-position: center; opacity: 0.42;
+  mask-image: radial-gradient(ellipse at center, #000, #0006 90%);
+}
+.stage-tag, .stage-index {
+  position: absolute; top: 16px; z-index: 2; display: flex; align-items: center; gap: 7px;
+  color: #eef5da; font-size: 0.72rem; font-weight: 700; pointer-events: none;
+}
+.stage-tag { left: 16px; padding: 7px 10px; border: 1px solid #c9e6be40; background: #193d31; border-radius: 8px; }
+.stage-index { right: 16px; padding: 7px 0; font-family: ui-monospace, monospace; letter-spacing: 0.14em; }
+.board-viewport { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; container-type: size; }
+.three-host { position: absolute; inset: 25px 15px 8px; }
+.three-host[data-ready='false'] { visibility: hidden; }
+.three-host canvas { display: block; width: 100%; height: 100%; }
+
+.flat-board {
+  position: relative; width: min(86cqw, calc(78cqh * var(--cols) / var(--rows))); margin-top: 15px;
+  aspect-ratio: var(--cols) / var(--rows); filter: drop-shadow(0 7px 3px #0f2820b0);
+}
+.flat-tile, .flat-piece {
+  position: absolute; top: calc(var(--y) * 100% / var(--rows)); left: calc(var(--x) * 100% / var(--cols));
+  width: calc(100% / var(--cols)); height: calc(100% / var(--rows));
+}
+.flat-tile { border: 1px solid #8a9b7c; border-radius: 2px; background: #b6c1a3; }
+.flat-wall { border: 2px solid #638370; background: #87a590; box-shadow: inset 0 -5px #4b6957; border-radius: 6px; }
+.flat-goal::before { content: ''; position: absolute; inset: 20%; border: 3px solid #e1f28b; background: #3a684a; border-radius: 50%; }
+.flat-piece { z-index: 1; }
+.flat-board[data-animate='true'] .flat-piece { transition: top 180ms ease-out, left 180ms ease-out; }
+.flat-box::before {
+  content: ''; position: absolute; inset: 12%; border: 3px solid #fac77c; border-radius: 5px;
+  background: linear-gradient(45deg, #cf8742 40%, #ffc56e 42% 56%, #cf8742 58%); box-shadow: 0 3px #905a34;
+}
+.flat-box.on-goal::before { background: #5e8c48; }
+.flat-player::before {
+  content: ''; position: absolute; inset: 15% 22%; border-radius: 45%; border: 2px solid #3e6254;
+  background: linear-gradient(#f7cb60 0 44%, #f0c29b 44% 58%, #317462 58%); box-shadow: 0 3px #29483b;
+}
+.mini-board { display: grid; width: 100%; aspect-ratio: var(--cols) / var(--rows); grid-template: repeat(var(--rows), 1fr) / repeat(var(--cols), 1fr); }
+.mini-board span { background: #c1cbaa; border: 0.5px solid #f0efde42; }
+.mini-board [data-tile='#'] { background: #61836d; }
+.mini-board [data-tile='.'] { background: #7e9d4d; border: 1px solid #d3e2a5; }
+.mini-board [data-tile='@'], .mini-board [data-tile='+'] { background: #f3c353; border-radius: 50%; }
+.mini-board [data-tile='$'] { background: #b97037; border: 1px solid #e6a858; border-radius: 1px; }
+.mini-board [data-tile='*'] { background: #587c37; border: 1px solid #d1df9c; }
+
+.legend {
+  display: flex; justify-content: center; flex-wrap: wrap; padding: 10px 7px; margin-top: 14px;
+  gap: 9px 23px; color: var(--muted); font-size: 0.77rem; font-weight: 650;
+}
+.legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.legend-player { width: 13px; height: 13px; border: 1px solid #ac6b2c; background: #f4ca62; border-radius: 50%; }
+.legend-box { width: 13px; height: 13px; border: 1px solid #b0703d; border-radius: 3px; background: #e7a660; }
+.legend-goal { color: #537830; }
+.legend-wall { color: #52735b; }
+@media (max-width: 670px) {
+  .stage { height: clamp(262px, 68vw, 420px); }
+  .three-host { inset: 29px 5px 2px; }
+  .stage-tag { left: 10px; top: 10px; }
+  .stage-index { right: 10px; top: 10px; }
+}
